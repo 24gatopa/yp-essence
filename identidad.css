@@ -6,8 +6,8 @@ nav{height:72px}.contact{color:var(--wine);border-color:#b89da5}.back{color:var(
 nav img,footer img{width:119px;height:42px;object-fit:contain}
 .scene{color:var(--ink);background:#ede2d3 url(img/estudio.webp) center 67%/cover no-repeat}
 .scene:before{background:linear-gradient(90deg,#f7eee1e8,transparent 80%)}
-.hero-copy .brand,.scene .brand{color:var(--wine);border-color:#aa877d}
-.hero-copy h1{font:400 clamp(92px,10vw,145px)/.96 var(--display);letter-spacing:-.064em}
+.hero-copy .brand,.scene .brand{color:var(--gold-ink);border-color:#aa877d;letter-spacing:.22em}
+.hero-copy h1{font:italic 400 clamp(96px,10.5vw,152px)/.94 var(--display);letter-spacing:-.05em;font-synthesis:style}
 .hero-copy .notes,.hero p{color:#493a39}.hero-copy .button,.intro .purchase a{background:var(--wine);color:#fff9ef}
 .hero-copy .line-link{border-color:#ac8b86}.stage img{height:79%;bottom:10%}
 .stage:before{display:block;position:absolute;left:50%;bottom:10.5%;transform:translateX(-50%);width:30%;height:2.8%;background:#6753444d;filter:blur(5px)}
@@ -64,10 +64,11 @@ footer a,.pick{color:var(--wine)}
 #comparison #compareTitle{font:italic 500 clamp(26px,4vw,42px)/1.12 var(--display);color:#532d3e}#compareTitle img{width:clamp(198px,34vw,320px);height:auto}.compare-heading{min-height:82px;box-sizing:border-box}
 :root {
   --reading: "Segoe UI", Arial, sans-serif;
-  --display: Georgia, Cambria, serif;
+  --display: "Bodoni MT", "Baskerville Old Face", "Palatino Linotype", Georgia, serif;
+  --gold-ink: #7d6030; /* dorado antiguo, legible sobre crema — acento fino */
 }
 body, button, input, select { font-family: var(--reading); }
-.hero-copy h1, .intro h1, .product h3, #compareItems h3, .recs a span {
+.intro h1, #compareItems h3, .recs a span {
   font-family: var(--reading); font-weight: 600;
   letter-spacing: -.015em; line-height: 1.15;
 }

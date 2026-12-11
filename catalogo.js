@@ -26,7 +26,7 @@ function pintarHero(hero){
  el('house').textContent=hero.brand;el('title').textContent=hero.name;
  el('title').style.fontSize=hero.name.length>9?'clamp(36px,5.2vw,84px)':'';
  el('notes').textContent=hero.notes.slice(0,4).join(' · ');
- Object.assign(el('bottle'),tamanoFoto(hero.img));el('bottle').src=hero.img;el('bottle').alt=hero.name+' de '+hero.brand;el('discover').href=hero.ver;el('discover').textContent='Descubrir '+hero.name;
+ Object.assign(el('bottle'),tamanoFoto(hero.img));el('bottle').src=hero.img;el('bottle').alt=hero.name+' de '+hero.brand;el('discover').href=hero.ver;el('discover').textContent='Descubrir la fragancia';
  for(const [i,b] of [...el('heroPuntos').children].entries()) b.setAttribute('aria-current',String(i===heroActual));
 }
 function mostrarHero(indice,animar=true){

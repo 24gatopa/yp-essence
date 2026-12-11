@@ -3,6 +3,23 @@
 body{background:#faf7f1}
 .hero .hero-copy h1{letter-spacing:-.065em}
 .hero .button,.card-actions .agregar-pedido{background:#58283e;color:#fff9f0;border:0;border-radius:5px}
+/* Hero — refinamiento boutique editorial (ver DESIGN.md): foil dorado + hover */
+.hero .brand::before{content:"";display:block;width:42px;height:2px;background:#c49a3f;margin:0 0 15px}
+.hero .button{border:1px solid var(--champagne,#e7cf9e);padding:15px 28px;letter-spacing:.04em;transition:background .25s,transform .25s,box-shadow .25s}
+.hero .button:hover{background:#4e2235;transform:translateY(-2px);box-shadow:0 12px 30px #2a162040}
+.hero .line-link{transition:color .2s,border-color .2s}
+.hero .line-link:hover{color:var(--gold-ink,#7d6030);border-color:var(--gold-ink,#7d6030)}
+/* Colección — refinamiento boutique editorial (ver DESIGN.md): nombre serif, familia en oro fino, botón con filete */
+.product h3{font-weight:400;line-height:1.08}
+.product-foot span{color:var(--gold-ink,#7d6030);text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:.72rem}
+.card-actions .agregar-pedido{border:1px solid var(--champagne,#e7cf9e);transition:background .25s,box-shadow .25s}
+.card-actions .agregar-pedido:hover{background:#4e2235;box-shadow:0 8px 22px #2a16202e}
+/* Fichas y relacionados — nombres de perfume en serif (consistencia total con hero y colección) */
+.intro h1, .recs a span, #compareItems h3{font-family:var(--display);font-weight:400}
+.intro h1{letter-spacing:-.03em}
+.order-card{border:1px solid var(--champagne,#e7cf9e)}
+/* Accesibilidad: placeholder del buscador con contraste WCAG AA (ver impeccable critique) */
+#search::placeholder{color:#6b6b6b;opacity:1}
 .entry{display:flex;flex-direction:column}
 .entry .card-actions{margin-top:auto;display:flex;flex-direction:column;gap:2px}
 .card-actions .agregar-pedido{order:0;min-height:44px;width:100%}
