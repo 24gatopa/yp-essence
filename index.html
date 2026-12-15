@@ -145,16 +145,18 @@ h1,h2,h3,.wordmark,.name,.col-title{font-family:var(--display);font-weight:400}
 
 @media (max-width:1040px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:900px){
-  .stage{display:flex;flex-direction:column;height:auto;min-height:100svh;overflow:hidden;padding-bottom:84px}
-  .scene,.veil{position:absolute}
+  .stage{display:flex;flex-direction:column;align-items:center;height:auto;min-height:auto;overflow:hidden;padding:0 0 46px}
+  .scene,.veil{position:absolute;inset:0}
   .ghost,.bot{display:none}
-  .content{order:1;max-width:100%;height:auto;padding:98px 24px 0;text-align:center;align-items:center}
+  .nav ul li:not(:last-child){display:none}       /* en móvil solo WhatsApp en la barra */
+  .content{order:1;max-width:100%;height:auto;padding:94px 24px 0;text-align:center;align-items:center}
   .kicker{justify-content:center}.name{font-size:clamp(56px,19vw,100px)}
   .poem{margin-inline:auto}.notes{justify-content:center}.cta{justify-content:center;flex-direction:column;gap:14px;margin-top:20px}
-  .bottle-wrap{order:2;position:relative;left:auto;top:auto;transform:none;height:42svh;margin:12px auto 0}
-  .panel{order:3;position:relative;right:auto;top:auto;transform:none;width:min(360px,92%);margin:22px auto 0}
-  .dots{left:50%;transform:translateX(-50%);bottom:44px;max-width:88vw;justify-content:center}
-  .seemore{bottom:12px}
+  .bottle-wrap{order:2;position:relative;left:auto;top:auto;transform:none;height:auto;margin:18px auto 0}
+  .bottle{-webkit-box-reflect:none;height:auto;max-height:42vh;width:auto;filter:drop-shadow(0 16px 20px rgba(42,22,32,.3))}
+  .panel{order:3;position:relative;right:auto;top:auto;transform:none;width:min(360px,92%);margin:26px auto 0}
+  .dots{order:4;position:relative;left:auto;bottom:auto;transform:none;justify-content:center;margin:28px auto 0;max-width:88vw}
+  .seemore{order:5;position:relative;left:auto;bottom:auto;transform:none;margin:22px auto 0}
 }
 @media (max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.pc-name{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.bottle,.bot,.seemore .arrow{animation:none}.bottle-wrap{transition:none}.stage.leaving .content,.stage.leaving .bottle{transform:none}}
