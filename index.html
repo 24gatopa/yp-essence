@@ -147,6 +147,7 @@ h1,h2,h3,.wordmark,.name,.col-title{font-family:var(--display);font-weight:400}
 @media (max-width:900px){
   .stage{display:flex;flex-direction:column;align-items:center;height:auto;min-height:auto;overflow:hidden;padding:0 0 46px}
   .scene,.veil{position:absolute;inset:0}
+  .veil{background:linear-gradient(180deg,#faf6ef 0%,#faf6ef 40%,#faf6efcc 56%,#faf6ef66 78%,#faf6ef1a 100%)}
   .ghost,.bot{display:none}
   .nav ul li:not(:last-child){display:none}       /* en móvil solo WhatsApp en la barra */
   .content{order:1;max-width:100%;height:auto;padding:94px 24px 0;text-align:center;align-items:center}
@@ -192,7 +193,6 @@ h1,h2,h3,.wordmark,.name,.col-title{font-family:var(--display);font-weight:400}
   <aside class="panel" id="panel">
     <h2>El perfume</h2>
     <dl class="pyr" id="pyr"></dl>
-    <div class="sizes"><button class="size" data-ml="50">50 ml</button><button class="size sel" data-ml="100">100 ml</button></div>
     <div class="price-row"><span class="price" id="price"></span></div>
     <button class="add" id="add">Añadir a la bolsa</button>
   </aside>
@@ -286,7 +286,7 @@ function hrender(p){
   $('#notes').innerHTML=(p.notes||[]).slice(0,3).map(n=>`<span>${n}</span>`).join('');
   $('#ghost').textContent=(p.fam||'').split(' ')[0]||'ÉLITÉ';
   $('#bottle').src=p.img; $('#bottle').alt=p.name+' de '+p.brand;
-  $('#pyr').innerHTML=`<div><dt>Duración</dt><dd>≈ ${pr.longH} h</dd></div><div><dt>Estela</dt><dd>${pr.sillTxt}</dd></div><div><dt>Ideal</dt><dd>${pr.ideal.split(' · ')[0]}</dd></div>`;
+  $('#pyr').innerHTML=`<div><dt>Presentación</dt><dd>100 ml · EDP</dd></div><div><dt>Duración</dt><dd>≈ ${pr.longH} h</dd></div><div><dt>Estela</dt><dd>${pr.sillTxt}</dd></div><div><dt>Ideal</dt><dd>${pr.ideal.split(' · ')[0]}</dd></div>`;
   $('#price').textContent='S/ '+p.price;
   const bots=botanicals(p); ['#bot1','#bot2','#bot3'].forEach((id,k)=>$(id).src=bots[k]);
   const under=topScene==='A'?$('#sceneB'):$('#sceneA'), over=topScene==='A'?$('#sceneA'):$('#sceneB');
@@ -309,8 +309,7 @@ function renderCatalog(){
 function wireOnce(){
   const stage=$('#stage');
   $('#dots').addEventListener('click',e=>{const b=e.target.closest('.dot'); if(b) hgo(+b.dataset.k);});
-  $('#panel').querySelectorAll('.size').forEach(b=>b.onclick=()=>{$('#panel').querySelectorAll('.size').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');ml=+b.dataset.ml;});
-  $('#add').onclick=()=>{const p=DEST[hi]; if(!p)return; $('#add').textContent=`✓ ${p.name} ${ml}ml añadido`; setTimeout(()=>$('#add').textContent='Añadir a la bolsa',1400);};
+  $('#add').onclick=()=>{const p=DEST[hi]; if(!p)return; $('#add').textContent=`✓ ${p.name} añadido`; setTimeout(()=>$('#add').textContent='Añadir a la bolsa',1400);};
   $('#discover').onclick=e=>{e.preventDefault(); const p=DEST[hi]; if(p) location.href=p.ver||pedidoWhatsApp(p);};
   addEventListener('keydown',e=>{if(e.key==='ArrowRight')hgo(hi+1);if(e.key==='ArrowLeft')hgo(hi-1);});
   let x0=null;
